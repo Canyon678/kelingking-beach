@@ -2,11 +2,11 @@
 
 最终交付一个可交互的 HTML 海岸场景。用 Blender Cycles 预渲染黎明、日出、正午、日落、夜晚五个 4K 动态场景，每个场景无缝循环 8 秒。用户可拖动时间滑块切换时段，并小幅移动视角。浏览器只播放与合成预渲染素材，无需实时三维渲染。
 
-**当前进度**　已完成文档与制作计划修订，建模、渲染、动画及页面开发尚未开始。五张静态图作为中期验收成果。
+**当前进度**　第一阶段灰模已通过验收。第二阶段精细建模已完成本轮迭代，待验收。请从 [第二阶段工程](Blender/Kelingking_Cliff_Stage02.blend) 继续，原工程仍保留第一阶段。可查看 [正午预览](Previews/Stage02/Relief20_Main.png)、[中性灰预览](Previews/Stage02/Relief20_Clay_Main.png) 和 [接续记录](STAGE02.md)。五时段正式材质与光照、4K 中期静帧、动画及页面尚未交付。
 
 [查看已确认的制作计划](https://chatgpt.com/space/page_395cbf1570ac819183e8cfc456ed7ac2) · [查看 Agent 协作规范与命令](AGENTS.md)
 
-## 从哪里开始
+## 首次建模流程（已完成）
 
 1. 使用 Blender 和 Cycles。智能体统一通过 Blender Lab 官方 MCP 调用 Blender，使用已配置的 `blender` 服务。连接与检查步骤见 [AGENTS.md](AGENTS.md)。
 2. 开始建模时，将用户提供的原始照片保留一份到 `Reference/`。保留原图比例，避免工程直接引用聊天软件的临时目录。
