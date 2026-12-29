@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精灵坠崖 · 构图与灰模验收</title>
+<style>
+  * { box-sizing: border-box }
+  body { background: #f6f6f1; color: #193735; margin: 0; font: 15px/1.6 "Microsoft YaHei UI",sans-serif }
+  main { width: min(94vw, 1680px, max(68vw, 142vh)); margin: 3vh auto }
+  header, footer, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+  header, footer { justify-content: space-between }
+  header { margin-bottom: 16px }
+  small { font: 600 11px/1.5 system-ui; letter-spacing: .19em; color: #537573 }
+  h1 { margin: 3px 0 0; font-size: clamp(21px, 2vw, 29px); font-weight: 600 }
+  button { border: 1px solid #c6d1cb; background: transparent; border-radius: 6px; color: inherit; padding: 6px 16px; font: inherit; cursor: pointer }
+  button:hover { background: #e7ede8 }
+  button[aria-pressed=true] { background: #193735; color: white; border-color: #193735 }
+  figure { margin: 0; position: relative; aspect-ratio: 16/9; overflow: hidden; background: #d6dbd8; --x: 39.1% }
+  figure img { display: block; position: absolute; width: 100%; user-select: none; pointer-events: none }
+  #mask { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0) }
+  #mask img { width: 95.7375%; left: 1.66666667%; top: -10% }
+  #divider { position: absolute; left: var(--x); height: 100%; width: 2px; background: white; box-shadow: 0 0 3px #23363280 }
+  #divider::after { content: '◀  ▶'; position: absolute; top: 48%; left: -20px; color: #193735; background: #fff; border-radius: 50%; width: 42px; line-height: 42px; text-align: center; font-size: 12px }
+  input { position: absolute; inset: 0; margin: 0; height: 100%; width: 100%; opacity: 0; cursor: ew-resize }
+  figure:focus-within { outline: 2px solid #317b70; outline-offset: 3px }
+  footer { margin-top: 12px; color: #476260; font-size: 14px }
+  a { color: #1f605b; text-underline-offset: 4px }
+  @media (max-width: 760px) { main { width: 96vw } nav { gap: 5px } button { padding: 6px 10px; font-size: 14px } }
+</style>
+<main>
+  <header>
+    <div><small>KELINGKING BEACH · 01</small><h1>精灵坠崖　构图与灰模</h1></div>
+    <nav aria-label="选择预览">
+      <button data-view="Compare" aria-pressed="true">原图对照</button>
+      <button data-view="Left" aria-pressed="false">左移</button>
+      <button data-view="Main" aria-pressed="false">主机位</button>
+      <button data-view="Right" aria-pressed="false">右移</button>
+    </nav>
+  </header>
+  <figure>
+    <img id="render" src="Cliff12_Main.png" alt="正午灰模">
+    <div id="mask"><img src="../../Reference/Kelingking_Original.jpg" alt="用户提供的横幅原照"></div>
+    <div id="divider"></div>
+    <input type="range" min="0" max="1000" value="391" aria-label="左右拖动调整原图显示范围">
+  </figure>
+  <footer>
+    <span id="note" aria-live="polite">拖动分界线，左看原照，右看灰模。两侧超出原照的部分显示补景。</span>
+    <nav><a href="../../Reference/Kelingking_Original.jpg">完整原照</a><a id="full" href="Cliff12_Main.png">查看 1920 × 1080 渲染图</a></nav>
+  </footer>
+</main>
+<script>
+  const frame = document.querySelector('figure')
+  const slide = document.querySelector('input')
+  const note = document.getElementById('note')
+  const initial = note.textContent
+  const labels = {
+    Compare: initial,
+    Left: '左移 0.32 米，降低 0.084 米，向下俯仰 0.052°。',
+    Main: '主机位已锁定。检查水道、沙滩弧线和两侧遮挡。',
+    Right: '右移 0.32 米，升高 0.084 米，向上俯仰 0.052°。'
+  }
+  const shots = {Left: 'Cliff12_Left.png', Main: 'Cliff12_Main.png', Right: 'Cliff12_Right.png'}
+  slide.addEventListener('input', () => frame.style.setProperty('--x', slide.value / 10 + '%'))
+  const buttons = document.querySelectorAll('button')
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const view = button.dataset.view
+      const file = shots[view] || shots.Main
+      for (const entry of buttons) entry.setAttribute('aria-pressed', String(button === entry))
+      for (const element of frame.querySelectorAll('#mask, #divider, input')) element.hidden = view !== 'Compare'
+      document.getElementById('render').src = file
+      document.getElementById('full').href = file
+      note.textContent = labels[view]
+    })
+  }
+</script>
+</html>
