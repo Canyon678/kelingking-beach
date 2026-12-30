@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>精灵坠崖 · 五时段光照对照</title>
+<style>
+:root{--bg:#101517;--line:#31393b;--ink:#eef0ea;--muted:#a2aeaf;--warm:#ecc792;--cool:#9dd2d5;--gap:clamp(12px,1.3vw,24px);font:15px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{min-height:100vh}
+button,select,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{text-decoration:none}
+button,select{background:none;border:none;padding:0}
+button,select{border-radius:5px}
+button:hover,a:hover,select:hover{color:white}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--warm);outline-offset:4px}
+button[aria-pressed=true]{background:#344143;color:#fff}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;width:18px;height:18px;flex:none}
+.wrap{width:min(94%,1920px);margin:auto}
+header,.identity,.tools,.group,.bar,.label,.meta,.field,footer,dialog header{display:flex;align-items:center}
+header,.bar,footer{justify-content:space-between}
+header{padding:24px 0 20px;border-bottom:1px solid var(--line)}
+.identity{gap:15px}
+.mark{color:var(--warm);width:58px;height:46px;stroke-width:1.55}
+h1{font-size:24px;letter-spacing:.15em;font-weight:600}
+.en,.index,.meta,footer,.spec{font:12px/1.45 "Segoe UI",sans-serif;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+.en{font-size:10.5px;letter-spacing:.24em}
+.meta{line-height:1.7;text-align:right;gap:18px}
+.meta b{color:var(--warm);font-weight:500;display:block;letter-spacing:.16em;font-size:13px}
+.meta .rule{height:28px;border-left:1px solid #495151}
+#strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);padding:23px 0 25px}
+.thumb{display:block;text-align:left;min-width:0;position:relative;color:#e3e8e4}
+.thumb img,.shot img,.wipe img{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.thumb img{border-radius:4px;outline:1px solid #ffffff18;outline-offset:-1px}
+.thumb:hover img{outline:2px solid var(--ink);outline-offset:2px}
+.thumb[data-side="A"] img{outline:2px solid var(--cool);outline-offset:2px}
+.thumb[data-side="B"] img{outline:2px solid var(--warm);outline-offset:2px}
+.label{gap:9px;padding-top:10px}
+.label strong{font-size:16px;font-weight:500;letter-spacing:.08em}
+.label .en{letter-spacing:.115em}
+.tag{margin-left:auto;display:grid;place-items:center;width:20px;height:20px;font:600 12px "Segoe UI",sans-serif;border-radius:3px;background:var(--cool);color:#0d1718}
+[data-side="B"] .tag,.tag.b{background:var(--warm)}
+.thumb:not([data-side]) .tag{display:none}
+.bar{gap:16px;padding:17px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.tools{gap:12px}
+.group{padding:3px;gap:2px;border:1px solid var(--line);border-radius:7px;background:#111719}
+.control,.field,.plain{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:33px;padding:0 12px;color:#bec7c6;font-size:14px;white-space:nowrap}
+.plain{padding:0 8px}
+.control:hover,.plain:hover{background:#212c2f}
+.field{padding:0;gap:0}
+.field .tag{margin:0 6px 0 0}
+select{min-width:85px;height:35px;background:var(--bg);color:var(--ink);font-size:17px;font-weight:500;letter-spacing:.05em}
+#swap{color:var(--muted);margin:0 4px}
+#swap:hover{color:var(--ink)}
+#swap svg{width:21px;height:21px}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.shot{display:block;width:100%;position:relative;overflow:hidden;cursor:zoom-in;background:#070b0d}
+.shot .expand{position:absolute;top:12px;right:12px;border:1px solid #ffffff42;background:#0c151981;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:white}
+.shot:hover .expand{background:#091416d6}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:13px 0 5px}
+figcaption b{font-size:17px;letter-spacing:.06em;margin-right:12px;font-weight:500}
+figcaption span{color:var(--muted);font-size:13px}
+figcaption a{flex:none;font-size:13px;color:#b8c6c6}
+figcaption a::after{content:" ↗";color:var(--muted)}
+.spec{margin-top:6px;font-size:12px;letter-spacing:.035em;line-height:1.7}
+footer{margin-top:26px;padding:16px 0 24px;border-top:1px solid var(--line);gap:10px;letter-spacing:.03em;font-size:12px;flex-wrap:wrap}
+footer span:last-child{letter-spacing:.14em;font-size:11px}
+.wipe{--pos:50%;position:relative;border-radius:5px;overflow:hidden;margin:auto;width:min(100%,125vh);background:#070b0d}
+.wipe img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;transform:translateX(-1px);background:#fff;box-shadow:0 0 5px #0006;pointer-events:none}
+.handle i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;background:#fff;color:#142124;display:grid;place-items:center;font:22px/1 "Segoe UI",sans-serif}
+#split{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+.wipe:focus-within .handle i{outline:3px solid var(--warm)}
+#overlay p{text-align:center;font-size:13px;margin-top:12px;color:var(--muted)}
+.gray .review img,.gray dialog img{filter:grayscale(1)}
+[hidden]{display:none!important}
+dialog{color:var(--ink);background:#090e11;padding:0;margin:0;border:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog header{border:0;flex:none;gap:8px;padding:12px 2vw;flex-wrap:wrap}
+dialog .tools{gap:5px}
+#viewer{display:flex;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#viewer img{margin:auto;display:block;max-height:100%;max-width:100%;cursor:zoom-in}
+#viewer.actual img{max-width:none;max-height:none;flex:none;cursor:zoom-out}
+#viewer.actual{cursor:grab}
+#viewer.drag img{cursor:grabbing}
+html:has(dialog[open]){overflow:hidden}
+#problem{color:#ffc68b;margin-bottom:14px}
+@media(min-width:1680px){.wrap{width:92%}header{padding:32px 0 25px}#strip{padding:30px 0} .bar{padding:22px 0}}
+@media(max-width:1040px){.label .en{display:none}.control{padding:0 9px}figcaption b{display:block}figcaption span{display:block;margin-top:5px}figcaption a{margin-top:3px}}
+@media(max-width:730px){.wrap{width:92%}header{padding:16px 0}.meta .rule,.meta>span:last-child{display:none}.mark{width:43px}h1{font-size:19px}.en{font-size:9px}.identity{gap:8px}.meta b{font-size:11px}.meta{font-size:10px}#strip{grid-template-columns:repeat(5,35vw);overflow:auto;padding:16px 4px 14px;scroll-snap-type:x proximity}.thumb{scroll-snap-align:center}.label{padding-top:7px;gap:5px}.label strong{font-size:14px}.bar{gap:10px;padding:12px 0}.tools{gap:7px}.bar>.tools{width:100%;justify-content:space-between}#pair{grid-template-columns:1fr;gap:18px}figcaption{margin:9px 0 0}footer{margin-top:17px}.control{font-size:13px}.plain{font-size:13px}dialog header{padding:12px}.spec{margin:4px 0}#viewer img{touch-action:pan-x pan-y}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="identity">
+    <svg class="mark" viewBox="0 0 64 52" aria-hidden="true"><path d="M3 37h8l4-9 4-2 2 2 1 5 5-15 6-5 9 2 3 4 2 9-7 4-3 4 4 5h17M3 45h22m8 3h18M25 37l8-12 4 2-4 6 1 5"/><path d="M4 20h7m39 0h11M19 19a14 14 0 0 1 28-3M10 24h3m37 0h6"/></svg>
+    <div><h1>精灵坠崖</h1><div class="en">KELINGKING BEACH</div></div>
+  </div>
+  <div class="meta"><span><b>五时段光照对照</b>STAGE 04</span><i class="rule"></i><span>1920 × 1080<br>16 BIT PNG</span></div>
+</header>
+<div id="strip" aria-label="五个时段"></div>
+<p id="problem" role="alert" hidden></p>
+<section class="review" aria-label="光照对比">
+  <div class="bar">
+    <div class="tools">
+      <label class="field"><span class="tag">A</span><select id="left" aria-label="选择画面 A"></select></label>
+      <button class="plain" id="swap" title="交换左右画面" aria-label="交换左右画面"><svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg></button>
+      <label class="field"><span class="tag b">B</span><select id="right" aria-label="选择画面 B"></select></label>
+    </div>
+    <div class="tools">
+      <div class="group" aria-label="对照方式">
+        <button class="control" id="dual" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="16" rx="1"/><rect x="14" y="4" width="8" height="16" rx="1"/></svg>并排</button>
+        <button class="control" id="wipe" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 1v22M8 5H2v14h6m8-14h6v14h-6"/></svg>叠放</button>
+      </div>
+      <button class="control" id="gray" aria-pressed="false" title="排除色彩干扰，比较受光和阴影"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18" fill="currentColor"/></svg>黑白检查</button>
+    </div>
+  </div>
+  <div id="pair"></div>
+  <div id="overlay" hidden>
+    <div class="wipe">
+      <img id="under" alt=""><img id="over" alt="">
+      <div class="handle"><i>↔</i></div>
+      <input type="range" id="split" min="0" max="100" step=".1" value="50" aria-label="拖动分界线比较两张图">
+    </div>
+    <p id="legend"></p>
+  </div>
+</section>
+<footer><span id="hint">点击上方缩略图轮换 A、B，点击大图查看原尺寸。</span><span>BLENDER CYCLES　/　19.97 mm　/　F 001</span></footer>
+</main>
+<dialog id="zoom" aria-labelledby="title">
+  <header><div class="tools"><button class="plain" id="prev" aria-label="上一张">←</button><b id="title"></b><button class="plain" id="next" aria-label="下一张">→</button></div>
+    <div class="tools"><button class="control" id="actual">100%</button><a class="plain" id="open" target="_blank" rel="noopener">原图 ↗</a><button class="control" id="close">关闭 ✕</button></div>
+  </header>
+  <div id="viewer"><img id="full" alt="" draggable="false"></div>
+</dialog>
+<script>
+const frames = [
+  ['01_Dawn.png', '黎明', 'Dawn', '蓝灰天光下的岩壁和远岸薄雾', '太阳高度 −5°　·　无直射光'],
+  ['02_Sunrise.png', '日出', 'Sunrise', '暖光越过山脊，沙湾仍在阴影中', '太阳高度 8.5°　·　左后方来光'],
+  ['03_Noon.png', '正午', 'Noon', '白色岩层、浅滩与深蓝外海', '太阳高度 56.4°　·　右后方来光'],
+  ['04_Sunset.png', '日落', 'Sunset', '岬角背光，碎金色倒影延伸至近海', '太阳高度 5.6°　·　右前方逆光'],
+  ['05_Night.png', '夜晚', 'Night', '星空、穿过水道的月光与岸边白浪', '月亮高度 10.65°　·　左前方月光']
+]
+const $ = id => document.getElementById(id)
+const selectors = [$('left'),$('right')]
+const sides = [1,3]
+let target = 0, current = 0, mono = false, overlay = false
+function button(text, cls, fn){
+  const b=document.createElement('button')
+  b.className=cls
+  b.innerHTML=text
+  b.addEventListener('click',fn)
+  return b
+}
+const strip = frames.map(([file,name,en],i)=>{
+  for (const pick of selectors) pick.add(new Option(name,i))
+  const b = button('<img src="'+file+'" alt=""><span class="label"><span class="index">0'+(i+1)+'</span><strong>'+name+'</strong><span class="en">'+en.toUpperCase()+'</span><span class="tag"></span></span>', 'thumb', ()=>{
+    const pos=sides.indexOf(i)
+    if (pos>=0){ target=pos; refresh() }
+    else choose(target,i)
+  })
+  const photo=b.querySelector('img')
+  function missing(){
+    $('problem').hidden=false
+    $('problem').textContent='图片读取失败，请检查同目录下的 '+file
+  }
+  photo.onerror=missing
+  if(photo.complete && !photo.naturalWidth)missing()
+  $('strip').append(b)
+  return b
+})
+function choose(pos,i){
+  if(sides[1-pos]===i) sides.reverse()
+  else sides[pos]=i
+  target=1-pos
+  refresh()
+}
+const figures = selectors.map((sel,k)=>{
+  sel.onchange=()=>choose(k,Number(sel.value))
+  const fig=document.createElement('figure')
+  const shot=button('<img alt=""><span class="expand"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>', 'shot',()=>openFrame(sides[k]))
+  fig.append(shot)
+  fig.insertAdjacentHTML('beforeend','<figcaption><div><b></b><span></span></div><a target="_blank" rel="noopener">原图</a></figcaption><p class="spec"></p>')
+  $('pair').append(fig)
+  return fig
+})
+function paint(img,i){
+  if(img.getAttribute('src')!==frames[i][0])img.src=frames[i][0]
+  img.alt=frames[i][1]+' · '+frames[i][3]
+}
+function refresh(){
+  strip.forEach((b,i)=>{
+    const k=sides.indexOf(i)
+    const tag=b.querySelector('.tag')
+    if(k===-1)delete b.dataset.side
+    else b.dataset.side=tag.textContent='AB'[k]
+    b.title=k<0?'放到画面 '+ 'AB'[target]:'下一次替换画面 '+'AB'[k]
+    b.setAttribute('aria-label',frames[i][1]+' · '+b.title)
+  })
+  figures.forEach((fig,k)=>{
+    const i=sides[k]
+    const [file,name,en,caption,spec]=frames[i]
+    selectors[k].value=i
+    paint(fig.querySelector('img'),i)
+    fig.querySelector('button').setAttribute('aria-label','放大'+name)
+    fig.querySelector('b').textContent=name
+    fig.querySelector('figcaption span').textContent=caption
+    fig.querySelector('.spec').textContent=spec
+    fig.querySelector('a').href=file
+    fig.querySelector('a').setAttribute('aria-label',name+'彩色原图')
+  })
+  paint($('over'),sides[0])
+  paint($('under'),sides[1])
+  $('legend').textContent='A　'+frames[sides[0]][1]+'　　　拖动分界线对照轮廓　　　'+frames[sides[1]][1]+'　B'
+  $('hint').textContent='点选缩略图替换 '+ 'AB'[target] +'，也可直接使用 A、B 下拉菜单。'+(overlay?'':'点击大图可放大。')
+}
+function layout(wipe){
+  overlay=wipe
+  $('pair').hidden=wipe
+  $('overlay').hidden=!wipe
+  $('dual').setAttribute('aria-pressed',!wipe)
+  $('wipe').setAttribute('aria-pressed',wipe)
+  refresh()
+}
+$('swap').onclick=()=>{ sides.reverse();refresh() }
+$('gray').onclick=()=>{
+  mono=!mono
+  document.body.classList.toggle('gray',mono)
+  $('gray').setAttribute('aria-pressed',mono)
+}
+$('dual').onclick=()=>layout(false)
+$('wipe').onclick=()=>layout(true)
+$('split').oninput=e=>e.target.parentElement.style.setProperty('--pos',e.target.value+'%')
+const viewer=$('viewer'), zoom=$('zoom')
+function scale(actual,point){
+  const img=$('full'), box=img.getBoundingClientRect()
+  const x=point?(point.clientX-box.left)/box.width:.5
+  const y=point?(point.clientY-box.top)/box.height:.5
+  viewer.classList.toggle('actual',actual)
+  $('actual').textContent=actual?'适应窗口':'100%'
+  viewer.scrollTo(x*img.clientWidth-viewer.clientWidth/2,y*img.clientHeight-viewer.clientHeight/2)
+}
+function openFrame(i){
+  current=(i+frames.length)%frames.length
+  paint($('full'),current)
+  $('title').textContent=frames[current][1]+'　0'+(current+1)+' / 05'+(mono?'　黑白':'')
+  $('open').href=frames[current][0]
+  if(!zoom.open){zoom.showModal();scale(false)}
+}
+$('prev').onclick=()=>openFrame(current-1)
+$('next').onclick=()=>openFrame(current+1)
+$('close').onclick=()=>zoom.close()
+$('actual').onclick=()=>scale(!viewer.classList.contains('actual'))
+let drag=null,moved=false
+$('full').onpointerdown=e=>{
+  moved=false
+  if(e.pointerType!=='mouse'||!viewer.classList.contains('actual')||e.button!==0)return
+  e.target.setPointerCapture(e.pointerId)
+  drag=[e.clientX,e.clientY,viewer.scrollLeft,viewer.scrollTop]
+}
+$('full').onpointermove=e=>{
+  if(!drag)return
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+  if(Math.abs(dx)+Math.abs(dy)>3)moved=true
+  if(moved){viewer.classList.add('drag');viewer.scrollTo(drag[2]-dx,drag[3]-dy)}
+}
+$('full').onlostpointercapture=()=>{drag=null;viewer.classList.remove('drag')}
+$('full').onclick=e=>{if(!moved)scale(!viewer.classList.contains('actual'),e)}
+zoom.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();openFrame(current+(e.key==='ArrowLeft'?-1:1))}
+}
+refresh()
+</script>
+</body>
+</html>

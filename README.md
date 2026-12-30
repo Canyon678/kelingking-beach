@@ -2,7 +2,9 @@
 
 最终交付一个可交互的 HTML 海岸场景。用 Blender Cycles 预渲染黎明、日出、正午、日落、夜晚五个 4K 动态场景，每个场景无缝循环 8 秒。用户可拖动时间滑块切换时段，并小幅移动视角。浏览器只播放与合成预渲染素材，无需实时三维渲染。
 
-**当前进度**　第一阶段灰模与第二阶段精细建模已通过验收。第三阶段正午材质与光照已完成第 28 版，待验收。请查看 [正午高清预览](Previews/Stage03/Noon28_Main.png)、[原照与材质对照](Previews/Stage03/Noon28_Details.png)、[完整渲染与五层合成对照](Previews/Stage03/Noon28_Layers.png) 和 [第三阶段记录](STAGE03.md)。后续从 [第三阶段工程](Blender/Kelingking_Cliff_Stage03.blend) 继续。保留 [第二阶段工程](Blender/Kelingking_Cliff_Stage02.blend) 与 [建模记录](STAGE02.md)。其他时段、4K 中期静帧、动画及页面尚未制作。
+**当前进度**　第一至第三阶段已通过验收。第四阶段完成五套环境和五张 1920 × 1080 预览，等待确认。打开 [五时段并排验收页](Previews/Stage04/index.html)，或查看 [五图总览与晨昏黑白对照](Previews/Stage04/Review.png)。从 [第四阶段工程](Blender/Kelingking_Cliff_Stage04.blend) 继续，参数和复查方法见 [第四阶段记录](STAGE04.md)。正式 4K 静帧、循环、延时过渡和最终交互网页尚未制作。
+
+**已验收基准**　保留 [第三阶段工程](Blender/Kelingking_Cliff_Stage03.blend)、[正午高清预览](Previews/Stage03/Noon28_Main.png)、[原照与材质对照](Previews/Stage03/Noon28_Details.png)、[完整渲染与五层合成对照](Previews/Stage03/Noon28_Layers.png)、[第三阶段记录](STAGE03.md)、[第二阶段工程](Blender/Kelingking_Cliff_Stage02.blend) 与 [建模记录](STAGE02.md)。
 
 [查看已确认的制作计划](https://chatgpt.com/space/page_395cbf1570ac819183e8cfc456ed7ac2) · [查看 Agent 协作规范与命令](AGENTS.md)
 
