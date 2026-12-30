@@ -2,7 +2,7 @@
 
 最终交付一个可交互的 HTML 海岸场景。用 Blender Cycles 预渲染黎明、日出、正午、日落、夜晚五个 4K 动态场景，每个场景无缝循环 8 秒。用户可拖动时间滑块切换时段，并小幅移动视角。浏览器只播放与合成预渲染素材，无需实时三维渲染。
 
-**当前进度**　第一阶段灰模已通过验收。第二阶段精细建模已完成本轮迭代，待验收。请从 [第二阶段工程](Blender/Kelingking_Cliff_Stage02.blend) 继续，原工程仍保留第一阶段。可查看 [正午预览](Previews/Stage02/Relief20_Main.png)、[中性灰预览](Previews/Stage02/Relief20_Clay_Main.png) 和 [接续记录](STAGE02.md)。五时段正式材质与光照、4K 中期静帧、动画及页面尚未交付。
+**当前进度**　第一阶段灰模与第二阶段精细建模已通过验收。第三阶段正午材质与光照已完成第 28 版，待验收。请查看 [正午高清预览](Previews/Stage03/Noon28_Main.png)、[原照与材质对照](Previews/Stage03/Noon28_Details.png)、[完整渲染与五层合成对照](Previews/Stage03/Noon28_Layers.png) 和 [第三阶段记录](STAGE03.md)。后续从 [第三阶段工程](Blender/Kelingking_Cliff_Stage03.blend) 继续。保留 [第二阶段工程](Blender/Kelingking_Cliff_Stage02.blend) 与 [建模记录](STAGE02.md)。其他时段、4K 中期静帧、动画及页面尚未制作。
 
 [查看已确认的制作计划](https://chatgpt.com/space/page_395cbf1570ac819183e8cfc456ed7ac2) · [查看 Agent 协作规范与命令](AGENTS.md)
 
