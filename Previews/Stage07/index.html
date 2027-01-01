@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>精灵坠崖 · 正式画质样张</title>
+<style>
+:root{color-scheme:dark;background:#0c1417;color:#f0ece3;font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;--muted:#a4b1b2;--sand:#f1d298;--line:#344044}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(16px,3vw,44px);max-width:1700px}
+header,footer,nav,.details,.identity,.meta{display:flex;align-items:center;gap:1em}
+header,footer,.details{justify-content:space-between;flex-wrap:wrap}
+header{margin:0 0 1.3rem}
+h1,p,figure{margin:0}
+h1{font:600 clamp(22px,2vw,31px)/1.4 "Songti SC",SimSun,serif;letter-spacing:.12em}
+svg{color:var(--sand)}
+small,.meta,footer{font-size:13px;color:var(--muted)}
+small{letter-spacing:.12em}
+nav{gap:4px;border:1px solid var(--line);padding:4px;border-radius:50px}
+nav button{border:0;background:none;border-radius:30px;font:inherit;padding:.4em clamp(.75em,2vw,1.6em);cursor:pointer;color:#c5cecd}
+nav button[aria-pressed=true]{background:var(--sand);color:#172022}
+button:hover{color:white;background:#203035}
+#frame{background:#091013;display:grid;place-items:center;position:relative}
+img{width:100%;max-height:calc(100svh - 246px);object-fit:contain;display:block;min-height:230px}
+figcaption{padding:1.2em 0}
+#info{color:var(--sand);font:600 15px/1.7 Consolas,monospace;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+#focus{color:#d8e0de}
+a{color:var(--sand);text-underline-offset:.35em;text-decoration-color:#786c55}
+footer{border-top:1px solid var(--line);padding-top:1.1rem}
+@media(max-width:680px){body{padding:18px 12px}nav{width:100%}nav button{flex:1;padding:.4em .2em;font-size:14px}img{min-height:0;max-height:none}footer,.details{gap:.5rem}small,.meta,footer{font-size:12px}#info{font-size:14px}#focus{font-size:14px;min-height:3.3em}header{gap:1rem}}
+</style>
+<header>
+<div class="identity">
+<svg width="43" height="43" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+<path d="M2 25h40M9 25a13 13 0 0 1 26 0M5 31q5-3 11 0t12 0t11 0M11 37q5-2 11 0t11 0"/>
+</svg>
+<div><h1>精灵坠崖</h1><small>正式画质样张　/　KELINGKING BEACH</small></div>
+</div>
+<nav aria-label="选择时段和帧号">
+<button data-img="02_Sunrise_1080p_SunriseA_0014.png" data-note="看孤岩下方的白浪、山脊的暖光和阴影里的沙湾。">日出 014</button>
+<button data-img="03_Noon_1080p_NoonA_0192.png" data-note="循环末帧。与第 1 帧来回切换，观察浅滩水线与近景叶尖。">正午 192</button>
+<button data-img="03_Noon_1080p_NoonA_0001.png" data-note="循环首帧。对照第 192 帧，检查孤岩飞沫和叶片边缘。">正午 001</button>
+<button data-img="05_Night_1080p_NightA_0146.png" data-note="看月光带里的碎亮点、海天分界和崖脚白浪。">夜晚 146</button>
+</nav>
+</header>
+<figure>
+<div id="frame"><img id="sample" width="1920" alt="正午第 1 帧"></div>
+<figcaption class="details" aria-live="polite">
+<div><div id="info"></div><p id="focus"></p></div>
+<a id="original" target="_blank" rel="noopener">查看 16 位原图 ↗</a>
+</figcaption>
+</figure>
+<footer>
+<span>Cycles　·　1920 × 1080　·　24 FPS　·　最高 128 采样</span>
+<span id="status">← → 切换样张　/　按数字 1 至 4 直选</span>
+</footer>
+<script>
+const buttons = [...document.querySelectorAll('nav button')];
+const el = id => document.getElementById(id);
+let current = 2, ticket = 0;
+async function show(i) {
+  current = (i+4)%4;
+  const version = ++ticket, button = buttons[current];
+  const [name,frame] = button.textContent.split(' ');
+  const image = new Image();
+  image.src = button.dataset.img;
+  el('status').textContent = '正在读取原图…';
+  try {
+    await image.decode();
+    if (ticket !== version) return;
+    image.id = 'sample';
+    image.alt = name+'第 '+Number(frame)+' 帧';
+    el('sample').replaceWith(image);
+    el('info').textContent = name+'　'+frame+' / 192　·　'+((Number(frame)-1)/24).toFixed(3)+' s';
+    el('focus').textContent = button.dataset.note;
+    el('original').href = image.src;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b===button)));
+    el('status').textContent = '← → 切换样张　/　按数字 1 至 4 直选';
+  } catch {
+    if (ticket === version) el('status').textContent = '无法读取 '+button.dataset.img;
+  }
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+document.addEventListener('keydown',e=>{
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key==='ArrowRight') show(current+1);
+  if (e.key==='ArrowLeft') show(current-1);
+  if (/^[1-4]$/.test(e.key)) show(Number(e.key)-1);
+});
+show(2);
+</script>
+</html>

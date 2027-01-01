@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "provider": "Muse",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "loopFrames": 192,
+  "periods": [
+    "01_Dawn",
+    "02_Sunrise",
+    "03_Noon",
+    "04_Sunset",
+    "05_Night"
+  ],
+  "transitions": [
+    {
+      "from": "01_Dawn",
+      "to": "02_Sunrise",
+      "file": "01_Dawn_to_02_Sunrise_1080p.mp4",
+      "frames": null,
+      "exitLoopFrame": null,
+      "enterLoopFrame": null
+    },
+    {
+      "from": "02_Sunrise",
+      "to": "03_Noon",
+      "file": "02_Sunrise_to_03_Noon_1080p.mp4",
+      "frames": null,
+      "exitLoopFrame": null,
+      "enterLoopFrame": null
+    },
+    {
+      "from": "03_Noon",
+      "to": "04_Sunset",
+      "file": "03_Noon_to_04_Sunset_1080p.mp4",
+      "frames": null,
+      "exitLoopFrame": null,
+      "enterLoopFrame": null
+    },
+    {
+      "from": "04_Sunset",
+      "to": "05_Night",
+      "file": "04_Sunset_to_05_Night_1080p.mp4",
+      "frames": null,
+      "exitLoopFrame": null,
+      "enterLoopFrame": null
+    }
+  ]
+}
